@@ -1,10 +1,9 @@
 import { useState } from "react";
 
-function Login() {
+function Login({ setUser }) {
   const [matricule, setMatricule] = useState("");
   const [motdepasse, setMotdepasse] = useState("");
   const [message, setMessage] = useState(""); // message succès / erreur
-  const [user, setUser] = useState(null); // utilisateur connecté
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -21,44 +20,38 @@ function Login() {
 
       if (res.ok) {
         setMessage("✅ " + data.message);
-        setUser(data.user); // stocke l'utilisateur connecté
+        setUser(data.user); // <-- ENREGISTRE l’utilisateur connecté dans App.js
         setMatricule("");
         setMotdepasse("");
       } else {
         setMessage("❌ " + data.message);
-        setUser(null);
       }
     } catch (err) {
       console.error("Erreur frontend login :", err);
       setMessage("❌ Impossible de contacter le serveur");
-      setUser(null);
     }
   };
 
   return (
     <div>
       <h2>Connexion</h2>
-      {user ? (
-        <p>Bienvenue, {user.nom} !</p>
-      ) : (
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            placeholder="Matricule"
-            value={matricule}
-            onChange={(e) => setMatricule(e.target.value)}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Mot de passe"
-            value={motdepasse}
-            onChange={(e) => setMotdepasse(e.target.value)}
-            required
-          />
-          <button type="submit">Se connecter</button>
-        </form>
-      )}
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="Matricule"
+          value={matricule}
+          onChange={(e) => setMatricule(e.target.value)}
+          required
+        />
+        <input
+          type="password"
+          placeholder="Mot de passe"
+          value={motdepasse}
+          onChange={(e) => setMotdepasse(e.target.value)}
+          required
+        />
+        <button type="submit">Se connecter</button>
+      </form>
       {message && <p>{message}</p>}
     </div>
   );
